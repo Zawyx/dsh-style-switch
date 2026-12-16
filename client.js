@@ -15,6 +15,7 @@ window.__ModuleLoader__.load({
 
     const NS = 'dsh-style-switch'
     const STYLE_IDS = ['dsh', 'fish', 'doubao', 'claude', 'gpt', 'gemini', 'grok']
+    const SPONSOR_URL = 'https://zawyx.github.io/dsh-style-switch/sponsor/'
 
     function useFallbackDocumentPortal() {
       return useCallback(({ children }) => ReactDOM.createPortal(children, document.body), [])
@@ -52,6 +53,13 @@ window.__ModuleLoader__.load({
         'style.gemini.short': '极其猫',
         'style.grok.label': 'Grok · 狂野风',
         'style.grok.short': 'Grok',
+        'sponsor.close': '关闭',
+        'sponsor.kicker': 'SUPPORT',
+        'sponsor.title': '支持 dsh-style-switch',
+        'sponsor.body': '这个插件免费、开源，也会继续更新。如果它让你的 DSH 好用了一点，欢迎去赞助页请我喝杯咖啡。',
+        'sponsor.note': '不赞助也能使用全部功能；页面不会自动打开，只有你点按钮才会跳转。',
+        'sponsor.cta': '去赞助页看看',
+        'sponsor.later': '以后再说',
       },
       en: {
         'trigger.label': 'Style',
@@ -84,6 +92,13 @@ window.__ModuleLoader__.load({
         'style.gemini.short': 'Extremely cat',
         'style.grok.label': 'Grok · Wild',
         'style.grok.short': 'Grok',
+        'sponsor.close': 'Close',
+        'sponsor.kicker': 'SUPPORT',
+        'sponsor.title': 'Support dsh-style-switch',
+        'sponsor.body': 'This plugin is free, open source, and still maintained. If it makes your DSH a little better, you can visit the sponsor page.',
+        'sponsor.note': 'All features stay free. Nothing opens automatically; the page opens only when you click.',
+        'sponsor.cta': 'Open sponsor page',
+        'sponsor.later': 'Maybe later',
       },
     }
 
@@ -158,6 +173,51 @@ html[data-platform="darwin"] .dss-menu { background: var(--dsw-alias-bg-base); }
 .dss-sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.dss-sponsor-backdrop {
+  position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 18px;
+  background: color-mix(in srgb, var(--dsw-alias-bg-overlay, #000) 48%, transparent);
+  backdrop-filter: blur(5px);
+}
+.dss-sponsor-dialog {
+  position: relative; display: flex; width: min(420px, 100%); padding: 24px; flex-direction: column; gap: 11px;
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-lg, 16px);
+  background: var(--dsw-alias-bg-overlay); color: var(--dsw-alias-label-primary);
+  box-shadow: var(--dsw-elevation-prominent, 0 20px 52px rgba(0, 0, 0, 0.32));
+  line-height: 1.6; animation: dss-sponsor-in 140ms ease-out;
+}
+.dss-sponsor-close {
+  position: absolute; top: 12px; right: 12px; display: grid; width: 28px; height: 28px; padding: 0;
+  place-items: center; border: 0; border-radius: 8px; background: transparent;
+  color: var(--dsw-alias-label-tertiary); font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
+}
+.dss-sponsor-close:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.dss-sponsor-kicker { margin: 0 28px 0 0; color: var(--dsw-alias-brand-primary); font-size: 11px; font-weight: 650; letter-spacing: 0.08em; }
+.dss-sponsor-title { margin: 0 28px 0 0; font-size: 18px; font-weight: 650; line-height: 1.35; }
+.dss-sponsor-body { margin: 0; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 1.7; }
+.dss-sponsor-note { margin: 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 1.6; }
+.dss-sponsor-actions { display: flex; margin-top: 8px; flex-wrap: wrap; gap: 8px; }
+.dss-sponsor-primary, .dss-sponsor-secondary {
+  min-height: 34px; padding: 0 14px; border-radius: var(--dsw-radius-md, 9px);
+  font: inherit; font-size: 13px; font-weight: 550; cursor: pointer;
+}
+.dss-sponsor-primary { border: 0; background: var(--dsw-alias-button-primary-fill); color: var(--dsw-alias-label-primary-foreground); }
+.dss-sponsor-primary:hover { background: var(--dsw-alias-button-primary-hover); }
+.dss-sponsor-secondary { border: 1px solid var(--dsw-alias-border-l2); background: transparent; color: var(--dsw-alias-label-primary); }
+.dss-sponsor-secondary:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.dss-sponsor-primary:focus-visible, .dss-sponsor-secondary:focus-visible, .dss-sponsor-close:focus-visible {
+  outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 2px;
+}
+@keyframes dss-sponsor-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 520px) {
+  .dss-sponsor-actions { flex-direction: column; }
+  .dss-sponsor-primary, .dss-sponsor-secondary { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dss-sponsor-dialog { animation: none; }
 }
 `
 
@@ -581,6 +641,93 @@ html[data-platform="darwin"] .dss-menu { background: var(--dsw-alias-bg-base); }
             }, t('status.retry'))))))
     }
 
+    function SponsorPrompt({ t, onDismiss, useDocumentPortal }) {
+      const usePortal = typeof useDocumentPortal === 'function' ? useDocumentPortal : useFallbackDocumentPortal
+      const Portal = usePortal()
+      const titleId = useId()
+      const dialogRef = useRef(null)
+      const primaryRef = useRef(null)
+
+      useEffect(() => {
+        const previous = document.activeElement
+        primaryRef.current?.focus()
+
+        const onKeyDown = (event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            event.stopPropagation()
+            onDismiss()
+            return
+          }
+          if (event.key !== 'Tab' || !dialogRef.current) return
+          const buttons = Array.from(dialogRef.current.querySelectorAll('button')).filter((button) => !button.disabled)
+          if (buttons.length === 0) return
+          const first = buttons[0]
+          const last = buttons[buttons.length - 1]
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault()
+            event.stopPropagation()
+            last.focus()
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault()
+            event.stopPropagation()
+            first.focus()
+          }
+        }
+
+        document.addEventListener('keydown', onKeyDown, true)
+        return () => {
+          document.removeEventListener('keydown', onKeyDown, true)
+          if (previous && typeof previous.focus === 'function') previous.focus()
+        }
+      }, [onDismiss])
+
+      if (!Portal) return null
+
+      const openSponsor = () => {
+        window.open(SPONSOR_URL, '_blank', 'noopener,noreferrer')
+        onDismiss()
+      }
+
+      return h(Portal, null,
+        h('div', {
+          className: 'dss-sponsor-backdrop',
+          role: 'presentation',
+          onMouseDown: (event) => {
+            if (event.target === event.currentTarget) onDismiss()
+          },
+        },
+        h('section', {
+          ref: dialogRef,
+          className: 'dss-sponsor-dialog',
+          role: 'dialog',
+          'aria-modal': 'true',
+          'aria-labelledby': titleId,
+        },
+        h('button', {
+          type: 'button',
+          className: 'dss-sponsor-close',
+          'aria-label': t('sponsor.close'),
+          onClick: onDismiss,
+        }, '×'),
+        h('p', { className: 'dss-sponsor-kicker' }, t('sponsor.kicker')),
+        h('h2', { id: titleId, className: 'dss-sponsor-title' }, t('sponsor.title')),
+        h('p', { className: 'dss-sponsor-body' }, t('sponsor.body')),
+        h('p', { className: 'dss-sponsor-note' }, t('sponsor.note')),
+        h('div', { className: 'dss-sponsor-actions' },
+          h('button', {
+            ref: primaryRef,
+            type: 'button',
+            className: 'dss-sponsor-primary',
+            onClick: openSponsor,
+          }, t('sponsor.cta')),
+          h('button', {
+            type: 'button',
+            className: 'dss-sponsor-secondary',
+            onClick: onDismiss,
+          }, t('sponsor.later'))))))
+    }
+
     return {
       inject: ['connection', 'locale', 'slots'],
       apply(ctx) {
@@ -605,6 +752,20 @@ html[data-platform="darwin"] .dss-menu { background: var(--dsw-alias-bg-base); }
               locale: NS,
               inject: () => ({ ctx, t }),
             }, StyleControl)))
+
+        ctx.effect(() => {
+          try {
+            return ctx.slots.inject('plugins.bundle.activation', () =>
+              ctx.slots.register({
+                name: 'plugins.bundle.activation',
+                key: NS,
+                locale: NS,
+                inject: () => ({ t }),
+              }, SponsorPrompt))
+          } catch {
+            return undefined
+          }
+        })
       },
     }
   },

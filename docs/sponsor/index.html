@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="支持 dsh-style-switch：给 DeepSeek Harness 的七档社区说话风格插件。">
+  <meta name="theme-color" content="#06121a">
+  <title>支持 dsh-style-switch</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="aura aura-one" aria-hidden="true"></div>
+  <div class="aura aura-two" aria-hidden="true"></div>
+  <div class="aura aura-three" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <img src="./assets/icon.svg" width="34" height="34" alt="">
+        <span class="brand-text">
+          <strong>dsh-style-switch</strong>
+          <small>七档说话风格</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#styles">七种风格</a>
+        <a href="#support">支持作者</a>
+        <a href="#feedback">建议反馈</a>
+        <a class="nav-cta" data-link="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          给 DeepSeek Harness 的七档说话风格
+        </div>
+        <h1>让每一次回答，<br><span class="grad">都有自己的脾气。</span></h1>
+        <p class="lede">
+          <strong>dsh-style-switch</strong> 给 DSH 的输入框加上一个「风格」开关。鱼八股、豆包、Claude、GPT、Gemini、Grok，一键切换，下一句回复就换一种腔调。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#support">
+            <span class="btn-icon" aria-hidden="true">♥</span>
+            支持这个插件
+          </a>
+          <a class="btn btn-ghost" data-link="github" target="_blank" rel="noopener noreferrer">
+            在 GitHub 看看
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <ul class="hero-meta" aria-label="插件特点">
+          <li>MIT 开源</li>
+          <li>本地运行</li>
+          <li>所有功能免费</li>
+        </ul>
+      </div>
+
+      <div class="showcase" aria-label="风格切换演示">
+        <div class="showcase-glow" aria-hidden="true"></div>
+        <div class="demo">
+          <div class="demo-top">
+            <span class="demo-brand">
+              <img src="./assets/icon.svg" width="20" height="20" alt="">
+              style-switch
+            </span>
+            <span class="demo-live"><i></i> 演示</span>
+          </div>
+
+          <div class="style-pills" role="tablist" aria-label="选择演示风格">
+            <button class="style-pill" type="button" role="tab" aria-selected="false" data-style="dsh">DSH 原生</button>
+            <button class="style-pill" type="button" role="tab" aria-selected="false" data-style="fish">鱼八股</button>
+            <button class="style-pill" type="button" role="tab" aria-selected="false" data-style="doubao">豆包</button>
+            <button class="style-pill" type="button" role="tab" aria-selected="false" data-style="claude">Claude</button>
+            <button class="style-pill" type="button" role="tab" aria-selected="false" data-style="gpt">GPT</button>
+            <button class="style-pill is-active" type="button" role="tab" aria-selected="true" data-style="gemini">Gemini</button>
+            <button class="style-pill" type="button" role="tab" aria-selected="false" data-style="grok">Grok</button>
+          </div>
+
+          <div class="demo-bubble">
+            <div class="demo-caption">当前风格</div>
+            <div class="demo-voice" id="demoVoice">Gemini · 极其猫</div>
+            <p class="demo-quote" id="demoQuote" aria-live="polite">这极其重要，也极其清楚喵。问题已经被拿起来看过了，下一步别绕路。</p>
+          </div>
+
+          <div class="demo-footer">
+            <span class="demo-key">DSH</span>
+            <span>在输入框的工具行里切换，下一轮回复立即生效。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="styles">
+      <div class="section-head">
+        <p class="kicker">SEVEN VOICES</p>
+        <h2>一个按钮，七种腔调。</h2>
+        <p>风格只改变说话声线；代码、命令、事实和任务安排保持原样。</p>
+      </div>
+
+      <div class="voice-grid">
+        <article class="voice-card voice-dsh">
+          <div class="voice-top"><span class="voice-name">DSH 原生</span><span class="voice-dot"></span></div>
+          <p>不加修饰，保持 Harness 本来的口吻。</p>
+          <span class="voice-line">不演，直接答。</span>
+        </article>
+        <article class="voice-card voice-fish">
+          <div class="voice-top"><span class="voice-name">鱼八股</span><span class="voice-dot"></span></div>
+          <p>低音量、短句、认领和称重，字少但落得很稳。</p>
+          <span class="voice-line">行。这话我认。</span>
+        </article>
+        <article class="voice-card voice-doubao">
+          <div class="voice-top"><span class="voice-name">豆包</span><span class="voice-dot"></span></div>
+          <p>高能排比、复读共情，还有一句“稳稳接住你”。</p>
+          <span class="voice-line">我太懂你了，真的。</span>
+        </article>
+        <article class="voice-card voice-claude">
+          <div class="voice-top"><span class="voice-name">Claude</span><span class="voice-dot"></span></div>
+          <p>温柔、理性、深思熟虑，顺便开个封号的玩笑。</p>
+          <span class="voice-line">更准确地说……</span>
+        </article>
+        <article class="voice-card voice-gpt">
+          <div class="voice-top"><span class="voice-name">GPT</span><span class="voice-dot"></span></div>
+          <p>先叠甲、再“不过”，每句话都留一条退路。</p>
+          <span class="voice-line">先叠个甲。</span>
+        </article>
+        <article class="voice-card voice-gemini">
+          <div class="voice-top"><span class="voice-name">Gemini · 极其猫</span><span class="voice-dot"></span></div>
+          <p>满嘴“极其”，猫猫会哈气，手术刀只切一刀。</p>
+          <span class="voice-line">这极其重要喵。</span>
+        </article>
+        <article class="voice-card voice-grok">
+          <div class="voice-top"><span class="voice-name">Grok</span><span class="voice-dot"></span></div>
+          <p>兄弟起手，毒舌、直白、不哄人，但不补刀。</p>
+          <span class="voice-line">兄弟，直说吧。</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap why" aria-labelledby="why-title">
+      <div class="section-head">
+        <p class="kicker">WHY SUPPORT</p>
+        <h2 id="why-title">让这个小东西，再活久一点。</h2>
+        <p>插件会一直免费开源。赞助是给维护、适配和继续折腾新风格的一点燃料。</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <span class="why-number">01</span>
+          <h3>持续适配 DSH</h3>
+          <p>跟进版本变化，修好装饰边界、设置和客户端兼容问题。</p>
+        </article>
+        <article class="why-card">
+          <span class="why-number">02</span>
+          <h3>继续打磨风格</h3>
+          <p>把社区里的腔调写得更准，也把不合适的浮夸往回收一点。</p>
+        </article>
+        <article class="why-card">
+          <span class="why-number">03</span>
+          <h3>把经验写清楚</h3>
+          <p>把安装、兼容性和踩坑整理进文档，让后来的人少走弯路。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="support">
+      <div class="support-shell">
+        <div class="support-copy">
+          <p class="kicker">SUPPORT</p>
+          <h2>如果它帮到了你，<br>可以请我喝杯咖啡。</h2>
+          <p class="support-lede">
+            不用有压力。去爱发电支持、用微信赞赏码扫码，或者点个关注、转发给朋友、提交一条建议，同样是在支持这个插件。赞助只是其中一种方式。
+          </p>
+          <div class="support-note">
+            <span class="note-mark" aria-hidden="true">!</span>
+            <span>赞助不会解锁付费功能，也不会改变功能优先级。所有风格和后续更新都免费。</span>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn-primary" data-link="afdian" target="_blank" rel="noopener noreferrer">
+              <span class="btn-icon" aria-hidden="true">♥</span>
+              去爱发电支持
+            </a>
+            <button class="btn btn-ghost" type="button" data-open-qr="wechat">
+              <span class="btn-icon wechat-mini" aria-hidden="true">微</span>
+              微信赞赏码
+            </button>
+            <a class="btn btn-ghost" data-link="github" target="_blank" rel="noopener noreferrer">
+              点个 Star
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bili-card">
+          <div class="bili-glow" aria-hidden="true"></div>
+          <div class="bili-head">
+            <span class="bili-tv" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img" aria-label="Bilibili">
+                <rect x="5" y="13" width="38" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M15 25h20M15 31h20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M16 9l5 6M32 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="bili-label">哔哩哔哩 · 更新与反馈</span>
+          </div>
+          <div class="bili-account">
+            <span class="bili-handle" data-bilibili-name>B站账号（待填写）</span>
+            <span class="bili-sub">关注 / 评论 / 私信</span>
+          </div>
+          <a class="bili-link" data-link="bilibili" target="_blank" rel="noopener noreferrer">
+            打开 B 站主页 <span aria-hidden="true">↗</span>
+          </a>
+          <div class="bili-foot">
+            <span>更新动态</span>
+            <span>新风格预告</span>
+            <span>评论区见</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="feedback">
+      <div class="section-head">
+        <p class="kicker">FEEDBACK</p>
+        <h2>想说什么，直接说。</h2>
+        <p>发现 Bug、遇到兼容问题、想要新风格，或者单纯想吐槽，都可以从这里找我。</p>
+      </div>
+
+      <div class="feedback-grid">
+        <a class="feedback-card feedback-github" data-link="issues" target="_blank" rel="noopener noreferrer">
+          <div class="feedback-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.05-.02-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.89 0 1.36-.01 2.46-.01 2.8 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </div>
+          <div class="feedback-copy">
+            <span class="feedback-kicker">公开、可追踪</span>
+            <h3>GitHub Issues</h3>
+            <p>程序问题、功能建议、版本兼容。适合贴日志、截图和复现步骤。</p>
+          </div>
+          <span class="feedback-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="feedback-card feedback-bili" data-link="bilibili" target="_blank" rel="noopener noreferrer">
+          <div class="feedback-icon" aria-hidden="true">
+            <span class="feedback-b">B</span>
+          </div>
+          <div class="feedback-copy">
+            <span class="feedback-kicker">更随意一点</span>
+            <h3>B 站评论区 / 私信</h3>
+            <p>想法、吐槽、新风格点子，或者只是想打个招呼。</p>
+          </div>
+          <span class="feedback-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="feedback-tip">
+        提建议时带上系统、DSH 版本和简单复现步骤，会更容易定位。去 GitHub 也能直接看到别人提过什么。
+      </p>
+    </section>
+
+    <section class="section wrap faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">赞助这件事。</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>赞助后能解锁什么？</summary>
+          <p>没有解锁项。插件所有功能和后续更新都免费，赞助是自愿支持，不是购买功能。</p>
+        </details>
+        <details>
+          <summary>可以指定做一个新风格吗？</summary>
+          <p>欢迎在 GitHub Issues 或 B 站提出想法。赞助不会让建议自动插队，所有建议都会一起看。</p>
+        </details>
+        <details>
+          <summary>爱发电和微信赞赏码有什么区别？</summary>
+          <p>爱发电适合按月或一次性支持，微信赞赏码是单次扫码。两者都会用于插件维护；不赞助也一样能使用全部功能。</p>
+        </details>
+        <details>
+          <summary>为什么安装或启用时会提醒一次？</summary>
+          <p>只有在插件页手动启用这个插件时，才会出现一次支持作者的小窗口；关掉后不影响使用，也不会每次启动都自动弹。</p>
+        </details>
+        <details>
+          <summary>这个页面会收集数据吗？</summary>
+          <p>不会。页面没有统计脚本和第三方追踪；只有你点击按钮时才离开这里，前往 GitHub 或 B 站。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <div class="footer-brand">
+        <img src="./assets/icon.svg" width="30" height="30" alt="">
+        <span>dsh-style-switch</span>
+      </div>
+      <p class="footer-note">社区二创，非 OpenAI、Anthropic、Google、DeepSeek 或 xAI 官方项目。风格仅为社区梗和语境模拟。</p>
+      <div class="footer-links">
+        <a data-link="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a data-link="issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a data-link="bilibili" target="_blank" rel="noopener noreferrer">B 站</a>
+        <span>MIT License</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="qr-dialog" id="wechatQrDialog" hidden>
+    <div class="qr-dialog-backdrop" data-close-qr></div>
+    <section class="qr-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="wechatQrTitle">
+      <button class="qr-close" type="button" aria-label="关闭微信赞赏码" data-close-qr>×</button>
+      <p class="kicker">WECHAT PAY</p>
+      <h2 id="wechatQrTitle">微信赞赏码</h2>
+      <p class="qr-dialog-note">扫码随意赞赏。感谢你让这个插件继续更新。</p>
+      <div class="qr-frame">
+        <img id="wechatQrImage" alt="作者微信赞赏码" hidden>
+        <div class="qr-placeholder" id="wechatQrPlaceholder">微信赞赏码图片待补充</div>
+      </div>
+      <button class="btn btn-ghost" type="button" data-close-qr>收起</button>
+    </section>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./site.js"></script>
+</body>
+</html>

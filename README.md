@@ -1,5 +1,7 @@
 # DSH 风格开关
 
+[English](README.en.md) | 中文
+
 给 DeepSeek Harness 的输入框工具行加一个「风格」开关。点开后像模型菜单一样直接选，选完立即切换，下一条回复生效。
 
 当前内置 7 档：
@@ -65,6 +67,17 @@ dsh plugin --profile <你的 profile> add /绝对路径/dsh-style-switch
   - macOS / Linux: `~/.dsh/dsh-style-switch/settings.json`
 - `settings.json` 解析失败时会先备份为 `settings.json.corrupt-<timestamp>` 再重建；读取失败时不覆盖原文件。
 - 卸载插件后该文件仍保留，可按需删除。
+- 赞助提示不做网络请求；只有点击“去赞助页看看”才会打开浏览器，赞助页是静态页面，没有统计脚本。
+
+## 支持作者
+
+插件所有功能免费开源。如果它帮到了你，可以通过赞助页或爱发电支持维护，也可以关注 B 站：
+
+- 赞助页：https://zawyx.github.io/dsh-style-switch/sponsor/
+- 爱发电：https://afdian.com/a/zawyx
+- B 站：https://space.bilibili.com/397760369
+
+从插件页手动启用插件后，会显示一次支持提示，带“去赞助页看看”和“以后再说”。所有功能仍然免费；赞助页只在点击按钮后在浏览器打开。赞助页是静态页面，没有统计脚本。
 
 ## 兼容性
 
@@ -75,6 +88,8 @@ dsh plugin --profile <你的 profile> add /绝对路径/dsh-style-switch
 
 部分较早的 0.2.x 客户端版本没有 `useDocumentPortal`，插件会改用 `ReactDOM.createPortal` 作为兼容路径；这不影响 0.3.x 的菜单行为。
 
+赞助提示使用 DSH 的 `plugins.bundle.activation` 槽位；不提供该槽位的版本不会显示提示，风格切换不受影响。
+
 ## 文件结构
 
 ```text
@@ -84,7 +99,10 @@ dsh-style-switch/
 ├─ styles.js         7 档风格元数据与提示词
 ├─ cordis.patch.yml  插件包声明
 ├─ locale/           插件管理器标题与描述
+├─ docs/sponsor/     赞助说明页（GitHub Pages 源文件）
+├─ assets/icon-180.png  插件市场图标
 ├─ icon.svg          插件图标
+├─ README.en.md      英文说明
 └─ package.json
 ```
 
