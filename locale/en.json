@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Speaking styles",
+    "description": "Adds a Style switcher to the composer tool row. Pick DSH native, Fish bagu, Doubao, Claude Jailbird, GPT Defense dragon, Gemini Extremely cat, or Grok wild. The community stereotypes are part of the voice: Claude drops casual account-ban jokes, GPT stacks caveats before breaking things down, Gemini repeats “extremely” with cat bits. It changes the speaking style while preserving task results, tool calls, and code. DSH native injects no style prompt."
+  }
+}
