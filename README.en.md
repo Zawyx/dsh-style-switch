@@ -2,6 +2,12 @@
 
 English | [中文](README.md)
 
+> Switch your DSH between seven speaking styles — Fish bagu, Gemini, Claude and more — saved per session, with one-click return to native.
+
+![DSH Style Switch: seven speaking styles](assets/screenshots/01-style-menu.png)
+
+![Six community personas: Fish bagu, Doubao, Claude, GPT, Gemini and Grok](assets/screenshots/02-style-cast.png)
+
 A Style switch in the DeepSeek Harness composer tool row. Open it, choose a style, and the next reply uses that voice.
 
 This plugin ships seven presets:
@@ -101,6 +107,8 @@ dsh-style-switch/
 ├─ locale/                  Plugin manager title and description
 ├─ docs/sponsor/            Static sponsor page (GitHub Pages source)
 ├─ assets/icon-180.png      Marketplace card icon
+├─ assets/screenshots/      Marketplace screenshots
+├─ screenshots.json         Marketplace screenshot list
 ├─ icon.svg                 Plugin icon
 ├─ README.md                Chinese README
 ├─ README.en.md             This English README

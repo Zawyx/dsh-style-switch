@@ -2,6 +2,12 @@
 
 [English](README.en.md) | 中文
 
+> 让你的 DSH 在鱼八股、Gemini、Claude 等七档口吻间一键换声，按会话保存，随时切回原生。
+
+![DSH 风格开关：七档说话风格快速切换](assets/screenshots/01-style-menu.png)
+
+![六档社区人格：鱼八股、豆包、Claude、GPT、Gemini、Grok](assets/screenshots/02-style-cast.png)
+
 给 DeepSeek Harness 的输入框工具行加一个「风格」开关。点开后像模型菜单一样直接选，选完立即切换，下一条回复生效。
 
 当前内置 7 档：
@@ -101,6 +107,8 @@ dsh-style-switch/
 ├─ locale/           插件管理器标题与描述
 ├─ docs/sponsor/     赞助说明页（GitHub Pages 源文件）
 ├─ assets/icon-180.png  插件市场图标
+├─ assets/screenshots/   插件市场截图
+├─ screenshots.json      插件市场截图清单
 ├─ icon.svg          插件图标
 ├─ README.en.md      英文说明
 └─ package.json

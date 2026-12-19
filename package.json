@@ -21,6 +21,8 @@
     "locale",
     "icon.svg",
     "assets/icon-180.png",
+    "assets/screenshots",
+    "screenshots.json",
     "README.md",
     "README.en.md",
     "COMPATIBILITY.md",
